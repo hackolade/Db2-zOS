@@ -704,6 +704,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -815,6 +816,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -1595,6 +1597,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -1706,6 +1709,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -2216,6 +2220,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -2327,6 +2332,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -2808,6 +2814,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -2919,6 +2926,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -3376,6 +3384,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
@@ -3487,6 +3496,7 @@ making sure that you maintain a proper JSON format.
 					{
 						"propertyName": "Constraint name",
 						"propertyKeyword": "constraintName",
+						"enableForReference": true,
 						"propertyType": "text"
 					}
 				]
