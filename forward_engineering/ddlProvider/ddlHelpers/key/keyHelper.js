@@ -140,6 +140,14 @@ const getKeys = ({ jsonSchema, keys }) => {
 };
 
 /**
+ * Resolve key columns from refs, leaving out the ones whose column no longer exists in the table.
+ *
+ * @param {{ jsonSchema: JsonSchema; keys?: KeyRef[] }} params Keys input.
+ * @returns {KeyConstraintColumn[]} Resolved keys, in key order.
+ */
+const getExistingKeys = ({ jsonSchema, keys }) => getKeys({ jsonSchema, keys }).filter(key => key.name);
+
+/**
  * Get composite primary key constraints.
  *
  * @param {{ jsonSchema: JsonSchema; entityName?: string }} params Schema and table name.
@@ -279,4 +287,5 @@ module.exports = {
 	foreignActiveKeysToString,
 	customPropertiesForForeignKey,
 	KEY_TYPE,
+	getExistingKeys,
 };
