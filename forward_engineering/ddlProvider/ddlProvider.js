@@ -176,26 +176,26 @@ const hydrateSchema = (containerData, data) => ({
 });
 
 /**
- * Set the current schema.
+ * Mark the start of a schema's statements with a comment. Every object of a schema is written with its schema name, so
+ * the script does not switch the current schema: a `SET SCHEMA` would also apply to the objects without a schema that
+ * follow it.
  *
  * @param {CreateSchemaParams} params Schema params.
- * @returns {string} SET SCHEMA DDL.
+ * @returns {string} Schema comment.
  */
-const createSchema = ({ schemaName, isActivated = true }) => {
+const createSchema = ({ schemaName }) => {
 	// Studio always calls createSchema once at the start of a generation run, before any createTable call - the
 	// natural place to reset cross-table ADD VERSIONING/ENABLE ARCHIVE ordering state for this run.
 	resetVersioningTracking();
-	const wrappedSchemaName = wrapInQuotes(schemaName);
-	const setSchemaStatement = assignTemplates({
-		template: templates.setSchema,
-		templateData: {
-			schemaName: wrappedSchemaName,
-		},
-	});
 
-	return commentDeactivatedStatement(setSchemaStatement + '\n', {
-		isActivated,
-	});
+	return (
+		assignTemplates({
+			template: templates.schemaComment,
+			templateData: {
+				schemaName: wrapInQuotes(schemaName),
+			},
+		}) + '\n'
+	);
 };
 
 /**

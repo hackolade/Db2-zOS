@@ -51,8 +51,8 @@ const getSectionItems = section => ({
 });
 
 /**
- * Build SET SCHEMA statements for added containers. Deleted and modified schemas do not produce schema-level DDL in Db2
- * for z/OS.
+ * Build schema comments for added containers. Deleted and modified schemas do not produce schema-level DDL in Db2 for
+ * z/OS.
  *
  * @param {{ collection: DeltaModel; app: App }} params Delta model and app instance.
  * @returns {AlterScriptDto[]} Container alter script DTOs.

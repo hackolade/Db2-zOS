@@ -1,5 +1,5 @@
 module.exports = {
-	setSchema: 'SET SCHEMA = ${schemaName};',
+	schemaComment: '-- Schema ${schemaName}',
 
 	createSequence: 'CREATE SEQUENCE ${name}${clauses};',
 
