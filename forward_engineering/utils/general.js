@@ -196,23 +196,13 @@ const getColumnsList = (columns, isAllColumnsDeactivated, isParentActivated, map
 const toArray = ({ value }) => (Array.isArray(value) ? value : [value]);
 
 /**
- * Get altered entity name.
- *
- * @param {ModelObject} entityData Entity data.
- * @returns {string | undefined} Alter name.
- */
-const getAlterEntityName = entityData => {
-	return entityData?.compMod?.collectionName?.new;
-};
-
-/**
  * Get entity display name.
  *
  * @param {ModelObject} entityData Entity data.
  * @returns {string} Entity name.
  */
 const getEntityName = entityData => {
-	return entityData?.code ?? entityData?.collectionName ?? entityData?.name ?? '';
+	return entityData?.code || entityData?.collectionName || entityData?.name || '';
 };
 
 /**
@@ -228,18 +218,11 @@ const getSchemaNameFromCollection = ({ collection }) => {
 /**
  * Build a fully qualified collection name.
  *
- * @param {{ collectionSchema: ModelObject; preferAlterName?: boolean }} params Collection schema.
+ * @param {{ collectionSchema: ModelObject }} params Collection schema.
  * @returns {string} Qualified name.
  */
-const getFullCollectionName = ({ collectionSchema, preferAlterName = true }) => {
-	let name = '';
-
-	if (preferAlterName) {
-		name = getAlterEntityName(collectionSchema) ?? '';
-	}
-
-	name = name || getEntityName(collectionSchema);
-
+const getFullCollectionName = ({ collectionSchema }) => {
+	const name = getEntityName(collectionSchema);
 	const schemaName = getSchemaNameFromCollection({ collection: collectionSchema });
 	return getNamePrefixedWithSchemaName({ name, schemaName });
 };

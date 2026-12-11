@@ -213,7 +213,7 @@ const getAddColumnScriptDtos = ddlProvider => collection => {
  */
 const getDeleteColumnScriptDtos = ddlProvider => collection => {
 	const collectionSchema = getSchemaOfAlterCollection(collection);
-	const fullTableName = getFullCollectionName({ collectionSchema, preferAlterName: false });
+	const fullTableName = getFullCollectionName({ collectionSchema });
 	const isTableActivated = isCollectionActivated(collection);
 
 	return toPairs(collection.properties ?? {})
