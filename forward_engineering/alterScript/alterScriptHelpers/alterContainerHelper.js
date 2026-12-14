@@ -13,7 +13,7 @@ const { createAlterScriptDto } = require('../dto/alterScriptDto');
 const { isObjectInDeltaModelActivated } = require('../../utils/general');
 
 /**
- * Build the SET SCHEMA statement for an added container.
+ * Build the schema comment for an added container.
  *
  * @param {DdlProvider} ddlProvider DDL provider.
  * @returns {(containerData: AlterContainer) => AlterScriptDto | undefined} Add container script builder.
