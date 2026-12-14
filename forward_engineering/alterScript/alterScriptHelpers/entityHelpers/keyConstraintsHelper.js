@@ -35,6 +35,7 @@ const {
 	isObjectInDeltaModelActivated,
 } = require('../../../utils/general');
 const { getDefaultConstraintName } = require('../../../ddlProvider/ddlHelpers/key/getDefaultConstraintName');
+const { getExistingKeys } = require('../../../ddlProvider/ddlHelpers/key/keyHelper');
 
 const AMOUNT_OF_COLUMNS_IN_REGULAR_KEY = 1;
 
@@ -172,18 +173,14 @@ const didCompositeKeysChange = ({ oldKeys, newKeys }) => {
 };
 
 /**
- * Resolve the columns of a composite key by the identifiers it references.
+ * Resolve the columns of a composite key by the identifiers it references, in key order.
  *
  * @param {{ compositeKey: CompositeKeyGroup; columns: Record<string, AlterColumn>; keyKind: AlterKeyKind }} params
  *   Composite key, available columns and key kind.
  * @returns {KeyConstraintColumn[]} Constraint columns.
  */
 const getCompositeKeyColumns = ({ compositeKey, columns, keyKind }) =>
-	toPairs(columns)
-		.filter(([, jsonSchema]) =>
-			compositeKey[keyKind.compositeKeyProperty]?.some(keyRef => keyRef.keyId === jsonSchema.GUID),
-		)
-		.map(([name, jsonSchema]) => ({ name, isActivated: jsonSchema.isActivated }));
+	getExistingKeys({ jsonSchema: { properties: columns }, keys: compositeKey[keyKind.compositeKeyProperty] });
 
 /**
  * Build the statements adding the composite keys that appeared or changed.
