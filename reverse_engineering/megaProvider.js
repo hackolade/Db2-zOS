@@ -1,6 +1,7 @@
 /** @import {MegaTargetProvider} from './types/megaProvider' */
 
 const { decorateAttribute } = require('./mega/decorateAttribute');
+const { decorateCheckConstraint } = require('./mega/decorateCheckConstraint');
 const { decorateIndexes } = require('./mega/decorateIndexes');
 const { decorateRelationship } = require('./mega/decorateRelationship');
 
@@ -12,4 +13,5 @@ module.exports = {
 	decorateAttribute,
 	decorateIndexes,
 	decorateRelationship,
+	decorateCheckConstraint,
 };

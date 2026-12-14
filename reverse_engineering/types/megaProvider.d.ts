@@ -69,6 +69,12 @@ export type IndexProperties = {
 
 export type IndexesProperties = { Indxs: IndexProperties[] };
 
+export type MegaCheck = Readonly<{ name?: string; expression: string; options?: string }>;
+
+export type DecorateCheckConstraintOptions = { megaCheck: MegaCheck };
+
+export type CheckConstraintProperties = Readonly<{ constrEnforced?: 'ENFORCED' | 'NOT ENFORCED' }>;
+
 export type MegaTargetProvider = {
 	apiVersion?: number;
 	layer: 'logical' | 'physical';
@@ -76,4 +82,5 @@ export type MegaTargetProvider = {
 	decorateAttribute?: (options: DecorateAttributeOptions) => AttributeProperties;
 	decorateIndexes?: (options: DecorateIndexesOptions) => IndexesProperties;
 	decorateRelationship?: (options: DecorateRelationshipOptions) => RelationshipProperties;
+	decorateCheckConstraint?: (options: DecorateCheckConstraintOptions) => CheckConstraintProperties;
 };

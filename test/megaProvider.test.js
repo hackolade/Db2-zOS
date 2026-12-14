@@ -349,6 +349,49 @@ void test('maps a MEGA foreign key onto the Db2 delete rule', () => {
 	assert.deepEqual(megaProvider.decorateRelationship?.({ megaForeignKey: { id: 'fk', name: 'FK_ORDER' } }), {});
 });
 
+void test('maps the options that MEGA writes after the condition of a check onto whether the Db2 check is enforced', () => {
+	assert.deepEqual(
+		megaProvider.decorateCheckConstraint?.({
+			megaCheck: { name: 'IS_ACTIVE', expression: "IS_ACTIVE IN ('0', '1')", options: 'NOT ENFORCED' },
+		}),
+		{ constrEnforced: 'NOT ENFORCED' },
+	);
+	assert.deepEqual(
+		megaProvider.decorateCheckConstraint?.({ megaCheck: { expression: 'A > 0', options: 'not\nenforced' } }),
+		{ constrEnforced: 'NOT ENFORCED' },
+	);
+	assert.deepEqual(
+		megaProvider.decorateCheckConstraint?.({ megaCheck: { expression: 'A > 0', options: 'ENFORCED' } }),
+		{
+			constrEnforced: 'ENFORCED',
+		},
+	);
+});
+
+void test('leaves a check to the Db2 defaults when MEGA writes nothing about enforcement after its condition', () => {
+	assert.deepEqual(megaProvider.decorateCheckConstraint?.({ megaCheck: { expression: 'A > 0' } }), {});
+	assert.deepEqual(
+		megaProvider.decorateCheckConstraint?.({ megaCheck: { expression: 'A > 0', options: 'FOR BIT DATA' } }),
+		{},
+	);
+});
+
+void test('states enforcement with the keyword and the values of the Check Constraints in the entity properties config', () => {
+	const checksConfig = entityLevelProperty('chkConstr');
+	const enforcedConfig = propertyOf(checksConfig, 'constrEnforced');
+	const values = ['ENFORCED', 'NOT ENFORCED'].map(
+		options =>
+			megaProvider.decorateCheckConstraint?.({ megaCheck: { expression: 'A > 0', options } })?.constrEnforced,
+	);
+
+	assert.equal(checksConfig?.propertyType, 'group');
+	assert.equal(enforcedConfig?.propertyType, 'select');
+	assert.deepEqual(
+		values.filter(value => !optionsOf(enforcedConfig).includes(value ?? '')),
+		[],
+	);
+});
+
 void test('leaves a MEGA type that Db2 for z/OS has no field type for', () => {
 	assert.deepEqual(
 		megaProvider.decorateAttribute?.({
