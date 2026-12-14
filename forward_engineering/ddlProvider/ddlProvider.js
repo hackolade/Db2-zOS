@@ -67,6 +67,7 @@ const { getIndexName } = require('./ddlHelpers/index/getIndexName.js');
 const { getIndexType } = require('./ddlHelpers/index/getIndexType.js');
 const { getIndexOptions } = require('./ddlHelpers/index/getIndexOptions.js');
 const { getSequencesScript } = require('./ddlHelpers/sequence/getSequencesScript.js');
+const { removeOuterParentheses } = require('./ddlHelpers/constraint/removeOuterParentheses.js');
 const { getNumericValue } = require('../utils/general.js');
 
 /**
@@ -381,7 +382,7 @@ const createCheckConstraint = ({ name, expression, enforced } = {}) => {
 		template: templates.checkConstraint,
 		templateData: {
 			name: name ? `CONSTRAINT ${wrapInQuotes(name)} ` : '',
-			expression: trim(expression).replace(/^\(([\s\S]*)\)$/u, '$1'),
+			expression: removeOuterParentheses(expression),
 			enforced: enforced ? ` ${enforced}` : '',
 		},
 	});
