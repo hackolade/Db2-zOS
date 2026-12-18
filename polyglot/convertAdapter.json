@@ -36,6 +36,14 @@
 {
 	"modify": {
 		"field": [
+			[
+				"removeProperties",
+				{
+					"key": "mode",
+					"value": ["integer", "smallint", "bigint"]
+				},
+				["precision"]
+			],
 			{
 				"from": {
 					"mode": "varchar",
