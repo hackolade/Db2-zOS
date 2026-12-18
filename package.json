@@ -1,6 +1,6 @@
 {
     "name": "Db2-zOS",
-    "version": "0.2.9",
+    "version": "0.2.10",
     "type": "commonjs",
     "author": "hackolade",
     "engines": {
